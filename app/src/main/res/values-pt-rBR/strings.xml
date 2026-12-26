@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Homedroid</string>
+    <string name="app_name">server-x</string>
     <string name="start">Iniciar servidor</string>
     <string name="stop">Parar servidor</string>
     <string name="apps">Apps (Jellyfin, Home Assistant…)</string>

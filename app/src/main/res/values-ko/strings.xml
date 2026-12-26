@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Homedroid</string>
+    <string name="app_name">server-x</string>
     <!-- Kept for older layouts; the live screens use the keys below. -->
     <string name="start">서버 시작</string>
     <string name="stop">서버 중지</string>

@@ -66,7 +66,7 @@ test('widget settings are sanitized per type: links, embeds, notes, actions', ()
   assert.equal(by.n.text.length, 8000); assert.equal(by.m.metric, 'cpu'); assert.deepEqual(by.a.items, [{kind: 'restart', id: 'x', label: ''}]);
 });
 test('system mode follows the light/dark pair; fixed mode ignores the device', () => {
-  const p = A.defaultPrefs(); p.theme.light = 'paper'; p.theme.dark = 'midnight';
+  const p = A.defaultPrefs(); p.theme.mode = 'system'; p.theme.light = 'paper'; p.theme.dark = 'midnight';
   assert.equal(A.resolveSkin(p, true), 'midnight'); assert.equal(A.resolveSkin(p, false), 'paper');
   p.theme.mode = 'fixed'; p.theme.skin = 'oled';
   assert.equal(A.resolveSkin(p, false), 'oled');

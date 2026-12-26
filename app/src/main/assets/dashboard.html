@@ -56,8 +56,17 @@ try {
 [data-skin="lavender"] { color-scheme: light; --bg: #f4f1fb; --surface: #ffffff; --surface-2: #faf8ff; --line: #e2dcf2; --line-2: #8479a6; --text: #1f1a33; --text-2: #4d4668; --muted: #5f5880; --accent: #6a43d8; --on-accent: #ffffff; --ok: #177a46; --warn: #a1520a; --bad: #c0263c; --on-danger: #ffffff; --code: #eeeaf8; --term-bg: #1f1a33; --term-fg: #f1eefc; }
 [data-skin="el-capitane"] { color-scheme: light; --bg: #ececee; --surface: #ffffff; --surface-2: #f5f5f7; --line: #d2d2d7; --line-2: #808086; --text: #1d1d1f; --text-2: #424245; --muted: #5e5e63; --accent: #0066cc; --on-accent: #ffffff; --ok: #1d7a34; --warn: #9c4d00; --bad: #c4001a; --on-danger: #ffffff; --code: #f2f2f5; --term-bg: #1e1e1e; --term-fg: #f5f5f7; }
 [data-skin="el-capitane-dark"] { color-scheme: dark; --bg: #1c1c1e; --surface: #262628; --surface-2: #2d2d30; --line: #3a3a3d; --line-2: #7c7c82; --text: #f5f5f7; --text-2: #d1d1d6; --muted: #a1a1a6; --accent: #58a9ff; --on-accent: #001a33; --ok: #30d158; --warn: #ffb340; --bad: #ff6961; --on-danger: #1c1c1e; --code: #1a1a1c; --term-bg: #121214; --term-fg: #f5f5f7; }
+[data-skin="cyberpunk"] { color-scheme: dark; --bg: #070812; --surface: #0d0f20; --surface-2: #13152c; --line: #272a52; --line-2: #5b63c4; --text: #e7f7ff; --text-2: #9fb0e6; --muted: #7e8cc4; --accent: #00f0ff; --on-accent: #03040f; --ok: #00e676; --warn: #ffcf3a; --bad: #ff2e63; --on-danger: #070812; --code: #05060f; --term-bg: #05060f; --term-fg: #9ff6ff; }
 :root, [data-skin="homedroid-light"], [data-skin="paper"], [data-skin="solar"], [data-skin="contrast-light"], [data-skin="lavender"], [data-skin="el-capitane"] { --shadow: 0 1px 2px rgba(16,24,40,.05), 0 1px 3px rgba(16,24,40,.06); --pop: 0 12px 32px rgba(16,24,40,.16); --k-video: #7c3aed; --k-image: #137035; --k-audio: #8c5300; --k-archive: #b3261e; }
-[data-skin="homedroid-dark"], [data-skin="oled"], [data-skin="midnight"], [data-skin="forest"], [data-skin="ember"], [data-skin="nordic"], [data-skin="contrast-dark"], [data-skin="terminal"], [data-skin="el-capitane-dark"] { --shadow: none; --pop: 0 12px 32px rgba(0,0,0,.5); --k-video: #a78bfa; --k-image: #4ade80; --k-audio: #fbbf24; --k-archive: #f87171; }
+[data-skin="homedroid-dark"], [data-skin="oled"], [data-skin="midnight"], [data-skin="forest"], [data-skin="ember"], [data-skin="nordic"], [data-skin="contrast-dark"], [data-skin="terminal"], [data-skin="el-capitane-dark"], [data-skin="cyberpunk"] { --shadow: none; --pop: 0 12px 32px rgba(0,0,0,.5); --k-video: #a78bfa; --k-image: #4ade80; --k-audio: #fbbf24; --k-archive: #f87171; }
+/* Cyberpunk: neon glow accents, scoped so no other theme is affected. */
+[data-skin="cyberpunk"] { --accent-soft: color-mix(in srgb, var(--accent) 20%, var(--surface)); }
+[data-skin="cyberpunk"] .brand { text-shadow: 0 0 10px color-mix(in srgb, var(--accent) 60%, transparent); }
+[data-skin="cyberpunk"] .btn.primary { box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 55%, transparent); }
+[data-skin="cyberpunk"] .btn.primary:hover { box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 75%, transparent); }
+[data-skin="cyberpunk"] .btn.danger.solid { box-shadow: 0 0 12px color-mix(in srgb, var(--bad) 55%, transparent); }
+[data-skin="cyberpunk"] .nav a[aria-current="page"] { box-shadow: inset 2px 0 0 var(--accent), 0 0 10px color-mix(in srgb, var(--accent) 22%, transparent); }
+[data-skin="cyberpunk"] .card:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--text); font-size: calc(14px * var(--fs)); line-height: var(--lh); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
@@ -3401,6 +3410,7 @@ const SKINS = [
   {id: 'ember', name: 'Ember', dark: true, bg: '#15100d', surface: '#1e1713', text: '#f6ede6', accent: '#ff9457'},
   {id: 'nordic', name: 'Nordic Frost', dark: true, bg: '#272c36', surface: '#2f3542', text: '#eceff4', accent: '#88c0d0'},
   {id: 'terminal', name: 'Terminal Green', dark: true, bg: '#050a06', surface: '#0a120c', text: '#b9f5c4', accent: '#3dff7f'},
+  {id: 'cyberpunk', name: 'Cyberpunk', dark: true, bg: '#070812', surface: '#0d0f20', text: '#e7f7ff', accent: '#00f0ff'},
   {id: 'contrast-dark', name: 'High Contrast Dark', dark: true, bg: '#000000', surface: '#0a0a0a', text: '#ffffff', accent: '#ffe14d'},
   {id: 'paper', name: 'Paper', dark: false, bg: '#f4efe6', surface: '#fffcf6', text: '#2a251e', accent: '#a3470f'},
   {id: 'solar', name: 'Solar Light', dark: false, bg: '#fdf6e3', surface: '#fffbee', text: '#2d3d44', accent: '#1b64a0'},
@@ -3486,7 +3496,7 @@ function defaultWidgets() {
 function defaultPrefs() {
   return {
     v: PREFS_V, updated: 0,
-    theme: {mode: 'system', skin: 'homedroid-dark', light: 'homedroid-light', dark: 'homedroid-dark', accent: '', radius: 'rounded', density: 'comfortable', shadow: 'soft', bg: 'none'},
+    theme: {mode: 'fixed', skin: 'cyberpunk', light: 'homedroid-light', dark: 'homedroid-dark', accent: '', radius: 'rounded', density: 'comfortable', shadow: 'soft', bg: 'none'},
     font: {ui: 'system', head: 'inherit', mono: 'jetbrains', uiCustom: '', headCustom: '', monoCustom: '', scale: 100, lh: 'normal', hw: 650, tnum: true},
     layout: {shell: 'sidebar', width: 'wide', overview: 'cards', sidebar: 'expanded'},
     oled: {shift: false, idleMin: null, dim: false, lowLum: false, swap: false, keepOn: false},
@@ -3568,6 +3578,7 @@ function migratePrefs(raw, legacyTheme) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw) || !Object.keys(raw).length) {
     const p = defaultPrefs();
     if (legacyTheme === 'dark' || legacyTheme === 'light') { p.theme.mode = 'fixed'; p.theme.skin = legacyTheme === 'dark' ? 'homedroid-dark' : 'homedroid-light'; }
+    else if (legacyTheme === 'auto') p.theme.mode = 'system';
     return p;
   }
   const p = {...raw};

@@ -38,7 +38,7 @@ android {
 
     defaultConfig {
         // Hardware checks can run beside the release install without replacing its data.
-        applicationId = if (providers.gradleProperty("cameraTest").orNull == "true") "dev.homedroid.cameratest" else "dev.homedroid"
+        applicationId = if (providers.gradleProperty("cameraTest").orNull == "true") "dev.serverx.cameratest" else "dev.serverx"
         minSdk = 26
         targetSdk = 36
         // Reserve ten Android version codes per release (2.1.0 = 21000, 0.9.9 = 9090).
@@ -72,8 +72,8 @@ android {
         abi {
             isEnable = true
             reset()
-            include("arm64-v8a", "armeabi-v7a", "x86_64")
-            isUniversalApk = true
+            include("arm64-v8a")
+            isUniversalApk = false
         }
     }
 
