@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>server-x</title>
+<meta name="description" content="server-x — turn your phone into a home server. Deployed on Vercel, served from your phone.">
+<style>
+  /* ---- Cyberpunk palette (matches the server-x dashboard) ---- */
+  :root{
+    --bg:#070812; --surface:#0d0f20; --surface-2:#13152c; --line:#272a52;
+    --text:#e7f7ff; --text-2:#9fb0e6; --muted:#7e8cc4;
+    --accent:#00f0ff; --accent-2:#7dfcff; --bad:#ff2e63; --ok:#00e676; --warn:#ffcf3a;
+    --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:
+      radial-gradient(1100px 600px at 80% -10%, color-mix(in srgb,var(--accent) 12%, transparent), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, color-mix(in srgb,var(--bad) 12%, transparent), transparent 60%),
+      var(--bg);
+    color:var(--text); font-family:var(--mono);
+    min-height:100vh; display:flex; flex-direction:column;
+    -webkit-font-smoothing:antialiased; line-height:1.5;
+  }
+  /* subtle scanline texture */
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; opacity:.05; z-index:0;
+    background:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px);
+  }
+  main{position:relative; z-index:1; width:100%; max-width:720px; margin:auto; padding:48px 24px}
+  .brand{display:flex; align-items:center; gap:12px; font-weight:700; font-size:20px; letter-spacing:.02em;
+    text-shadow:0 0 14px color-mix(in srgb,var(--accent) 60%, transparent)}
+  .dot{width:12px; height:12px; border-radius:50%; background:var(--accent);
+    box-shadow:0 0 12px var(--accent)}
+  h1{font-size:clamp(34px,7vw,56px); line-height:1.05; margin:28px 0 10px; letter-spacing:-.02em}
+  h1 .neon{color:var(--accent); text-shadow:0 0 24px color-mix(in srgb,var(--accent) 65%, transparent)}
+  .lede{color:var(--text-2); font-size:17px; max-width:52ch; margin:0 0 32px}
+  .card{background:color-mix(in srgb,var(--surface) 88%, transparent); border:1px solid var(--line);
+    border-radius:14px; padding:22px; backdrop-filter:blur(6px)}
+  .status{display:flex; align-items:center; gap:10px; font-size:14px; color:var(--muted); margin-bottom:18px}
+  .status .pill{width:10px;height:10px;border-radius:50%;background:var(--muted);transition:.2s}
+  .status.online .pill{background:var(--ok); box-shadow:0 0 10px var(--ok)}
+  .status.offline .pill{background:var(--bad); box-shadow:0 0 10px var(--bad)}
+  .cta{display:inline-flex; align-items:center; gap:10px; width:100%; justify-content:center;
+    padding:16px 20px; border-radius:12px; border:1px solid var(--accent);
+    background:color-mix(in srgb,var(--accent) 14%, var(--surface)); color:var(--text);
+    font:inherit; font-weight:700; font-size:16px; cursor:pointer; text-decoration:none;
+    box-shadow:0 0 20px color-mix(in srgb,var(--accent) 35%, transparent); transition:.15s}
+  .cta:hover{box-shadow:0 0 30px color-mix(in srgb,var(--accent) 65%, transparent); transform:translateY(-1px)}
+  .url{margin-top:14px; font-size:13px; color:var(--muted); word-break:break-all}
+  .url code{color:var(--accent-2)}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-top:28px}
+  .feat{border:1px solid var(--line); border-radius:12px; padding:14px; background:color-mix(in srgb,var(--surface-2) 70%, transparent)}
+  .feat b{display:block; color:var(--accent-2); font-size:13px; letter-spacing:.04em; text-transform:uppercase}
+  .feat span{color:var(--text-2); font-size:14px}
+  footer{position:relative; z-index:1; text-align:center; color:var(--muted); font-size:12px; padding:24px}
+  footer a{color:var(--accent); text-decoration:none}
+  .note{margin-top:20px; font-size:12.5px; color:var(--muted); border-left:2px solid var(--warn); padding-left:12px}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><span class="dot"></span> server-x</div>
+
+  <h1>Your phone is the <span class="neon">server</span>.</h1>
+  <p class="lede">
+    server-x runs a self-hosted home server on an Android phone — files, media,
+    web apps and more. This page lives on Vercel; the server itself runs on your
+    phone and is reached over a secure tunnel.
+  </p>
+
+  <div class="card">
+    <div class="status" id="status" aria-live="polite">
+      <span class="pill"></span><span id="statusText">Checking server…</span>
+    </div>
+
+    <a class="cta" id="open" href="#" rel="noopener">⚡ Open dashboard</a>
+
+    <div class="url">Server address: <code id="urlText">not configured</code></div>
+
+    <p class="note" id="setupNote">
+      Edit <code>config.js</code> and set <code>SERVER_URL</code> to your phone's
+      public tunnel address (from Cloudflare Tunnel or Tailscale Funnel in the app).
+    </p>
+  </div>
+
+  <div class="grid">
+    <div class="feat"><b>SSH / SFTP</b><span>Shell and file transfer to the phone.</span></div>
+    <div class="feat"><b>Web hosting</b><span>Serve sites and apps with Caddy.</span></div>
+    <div class="feat"><b>Secure tunnel</b><span>Public HTTPS via Cloudflare or Tailscale.</span></div>
+    <div class="feat"><b>No root</b><span>Runs on an unmodified Android phone.</span></div>
+  </div>
+</main>
+
+<footer>
+  server-x · page hosted on Vercel · server runs on your phone
+</footer>
+
+<script src="config.js"></script>
+<script>
+  // SERVER_URL comes from config.js (edit that file, not this one).
+  var url = (typeof SERVER_URL === "string" && SERVER_URL.trim()) ? SERVER_URL.trim().replace(/\/+$/,"") : "";
+  var open = document.getElementById("open");
+  var urlText = document.getElementById("urlText");
+  var statusEl = document.getElementById("status");
+  var statusText = document.getElementById("statusText");
+  var note = document.getElementById("setupNote");
+
+  if (url) {
+    open.href = url;
+    urlText.textContent = url;
+    note.style.display = "none";
+    // Best-effort reachability check. Cross-origin, so we use no-cors and only
+    // learn "reachable vs not" — never the response body. Phone may be asleep.
+    var done = false;
+    var timer = setTimeout(function(){ if(!done){ setOffline(); } }, 6000);
+    fetch(url, { mode: "no-cors", cache: "no-store" })
+      .then(function(){ done = true; clearTimeout(timer); setOnline(); })
+      .catch(function(){ done = true; clearTimeout(timer); setOffline(); });
+  } else {
+    open.setAttribute("aria-disabled","true");
+    open.style.opacity = ".5";
+    open.addEventListener("click", function(e){ e.preventDefault(); });
+    statusText.textContent = "Server address not set";
+  }
+
+  function setOnline(){ statusEl.className = "status online"; statusText.textContent = "Server reachable"; }
+  function setOffline(){ statusEl.className = "status offline"; statusText.textContent = "Server unreachable (phone asleep or tunnel down)"; }
+</script>
+</body>
+</html>
